@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { personal } from "../data";
 import Grimoire3D from "../components/Grimoire3D";
 
@@ -7,6 +7,26 @@ export default function Hero() {
   const [shown, setShown] = useState("");
   const [del, setDel] = useState(false);
   const [ci, setCi] = useState(0);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const resumeMenuRef = useRef(null);
+
+  useEffect(() => {
+    if (!resumeOpen) return;
+    const handleOutside = (e) => {
+      if (resumeMenuRef.current && !resumeMenuRef.current.contains(e.target)) {
+        setResumeOpen(false);
+      }
+    };
+    const handleKey = (e) => {
+      if (e.key === "Escape") setResumeOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [resumeOpen]);
 
   // Typewriter effect
   useEffect(() => {
@@ -90,6 +110,79 @@ export default function Hero() {
           color: var(--cream);
           background: rgba(252, 235, 201, 0.04);
           transform: translateY(-2px);
+        }
+
+        .resume-dropdown-wrap {
+          position: relative;
+          z-index: 30;
+        }
+
+        .resume-dropdown-menu {
+          position: absolute;
+          top: calc(100% + 10px);
+          left: 0;
+          min-width: 230px;
+          padding: 8px;
+          background: rgba(12, 12, 12, 0.94);
+          backdrop-filter: blur(24px);
+          -webkit-backdrop-filter: blur(24px);
+          border: 1px solid rgba(211, 166, 37, 0.25);
+          border-radius: 14px;
+          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 18px rgba(211, 166, 37, 0.06);
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+          animation: resumeFadeIn 0.18s ease-out;
+        }
+
+        .resume-option {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 14px;
+          padding: 10px 14px;
+          border-radius: 9px;
+          border: 1px solid transparent;
+          transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .resume-option:hover {
+          background: rgba(211, 166, 37, 0.08);
+          border-color: rgba(211, 166, 37, 0.24);
+          transform: translateX(2px);
+        }
+
+        .resume-option-label {
+          font-family: var(--font-display);
+          font-size: 12.5px;
+          font-weight: 600;
+          letter-spacing: 1.2px;
+          color: var(--white);
+          display: block;
+        }
+
+        .resume-option:hover .resume-option-label {
+          color: var(--cream);
+        }
+
+        .resume-option-sub {
+          font-family: var(--font-mono);
+          font-size: 10px;
+          color: var(--white-30);
+          display: block;
+          margin-top: 2px;
+        }
+
+        .resume-option-arrow {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          color: var(--mint);
+          flex-shrink: 0;
+        }
+
+        @keyframes resumeFadeIn {
+          from { opacity: 0; transform: translateY(-4px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
         @media (max-width: 992px) {
@@ -176,17 +269,50 @@ export default function Hero() {
             </div>
 
             {/* Elegant action buttons */}
-            <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "flex-start" }}>
               <a href="#projects">
                 <button className="cta-btn-primary">
                   Explore Projects
                 </button>
               </a>
-              <a href={personal.resumeUrl} target="_blank" rel="noreferrer">
-                <button className="cta-btn-secondary">
-                  View Resume
+              <div className="resume-dropdown-wrap" ref={resumeMenuRef}>
+                <button
+                  type="button"
+                  className="cta-btn-secondary"
+                  aria-expanded={resumeOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setResumeOpen((prev) => !prev)}
+                  style={resumeOpen ? {
+                    borderColor: "var(--mint)",
+                    color: "var(--cream)",
+                    background: "rgba(211, 166, 37, 0.08)",
+                  } : undefined}
+                >
+                  View Resume {resumeOpen ? "▴" : "▾"}
                 </button>
-              </a>
+
+                {resumeOpen && (
+                  <div className="resume-dropdown-menu" role="menu">
+                    {personal.resumeLinks.map((item) => (
+                      <a
+                        key={item.label}
+                        href={item.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        role="menuitem"
+                        className="resume-option"
+                        onClick={() => setResumeOpen(false)}
+                      >
+                        <span>
+                          <span className="resume-option-label">{item.label}</span>
+                          <span className="resume-option-sub">{item.subtitle}</span>
+                        </span>
+                        <span className="resume-option-arrow">↗</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
 

@@ -24,6 +24,18 @@ Outside of academics and coding, I mentor juniors, contribute to student communi
   linkedin: "https://www.linkedin.com/in/keshav-swami-42593b319/",
   phone: "+91 93529 02531",
   resumeUrl: "https://drive.google.com/file/d/1w_RFA5A84IFXm7V_SI9PnGoHFxn758X8/view?usp=sharing",
+  resumeLinks: [
+    {
+      label: "SDE",
+      subtitle: "Software Engineering",
+      url: "https://drive.google.com/file/d/1w_RFA5A84IFXm7V_SI9PnGoHFxn758X8/view?usp=sharing",
+    },
+    {
+      label: "ML",
+      subtitle: "Machine Learning",
+      url: "https://drive.google.com/file/d/1cC9bMK8oDA35dAoo5Aq7Lk1pCM4SvhB8/view?usp=sharing",
+    },
+  ],
 };
 
 export const education = [
