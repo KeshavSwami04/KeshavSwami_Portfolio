@@ -41,7 +41,7 @@ export const education = [
 ];
 
 export const stats = [
-  { value: "7+",    label: "Projects Shipped" },
+  { value: "11+",   label: "Projects Shipped" },
   { value: "7.57",  label: "CGPA / 10" },
   { value: "AIR 5572", label: "JEE Advanced" },
   { value: "95.6%", label: "Class XII" },
@@ -54,25 +54,76 @@ export const skills = [
   },
   {
     category: "Frameworks & Libraries",
-    items: ["React", "Next.js", "FastAPI", "Flask", "Streamlit", "Tailwind CSS", "NetworkX", "Sentence Transformers"],
+    items: ["React", "Next.js", "FastAPI", "Django REST Framework", "Django Channels", "Flask", "Celery", "Scikit-learn", "LightGBM", "River", "Pandas", "NumPy", "Matplotlib", "Streamlit", "Tailwind CSS", "NetworkX", "Sentence Transformers"],
   },
   {
     category: "Databases",
-    items: ["PostgreSQL", "MySQL", "Redis", "ChromaDB", "Supabase"],
+    items: ["PostgreSQL", "MySQL", "SQLite", "Redis", "Neo4j", "Pinecone", "ChromaDB", "Supabase"],
   },
   {
     category: "Developer Tools",
-    items: ["Git", "GitHub", "Docker", "Postman", "Linux", "AWS EC2", "Nginx", "RabbitMQ", "n8n", "Prometheus", "Grafana", "Gunicorn"],
+    items: ["Git", "GitHub", "Docker", "Apache Kafka", "RabbitMQ", "Nginx", "Prometheus", "Grafana", "OpenTelemetry", "Google Gemini", "AWS EC2", "n8n", "Jupyter", "Postman", "Linux", "Gunicorn"],
   },
   {
     category: "Concepts",
-    items: ["System Design", "Distributed Systems", "Operating Systems", "Computer Networks", "DBMS", "Object-Oriented Programming", "RESTful APIs", "Role-Based Access Control (RBAC)", "Retrieval-Augmented Generation"],
+    items: ["System Design", "Distributed Systems", "Operating Systems", "Computer Networks", "DBMS", "Object-Oriented Programming", "RESTful APIs", "Role-Based Access Control (RBAC)", "Retrieval-Augmented Generation", "Knowledge Graphs", "Online Machine Learning", "Causal Inference", "Uplift Modelling", "Time Series Forecasting", "Inventory Optimization", "Hardware Security"],
   },
 ];
 
 export const projects = [
   {
     id: "01",
+    featured: true,
+    domain: "Streaming ML // Online Evaluation",
+    name: "Vigilant",
+    subtitle: "Real-Time Streaming Toxicity Detection",
+    stack: ["Python", "Apache Kafka", "River", "Online Machine Learning", "Multi-label Classification", "Feature Hashing / TF-IDF", "Scikit-learn"],
+    description: "A streaming multi-label toxicity classification system that consumes labeled text through Kafka and performs strict prequential (test-then-train) evaluation using online learning models.",
+    highlights: [
+      "Implemented Kafka-based data ingestion and streaming consumption with a strict five-stage prequential evaluation sequence.",
+      "Built a multi-label architecture covering six toxicity categories, with three online learners per label and support for five embedding strategies.",
+      "Evaluated the system on a dataset of 159,571 records using stratified train, validation and test partitions.",
+      "Recorded 0.3589 Macro-F1 and 0.5201 Micro-F1 on the offline Hashing + Logistic Regression baseline, surfacing limitations in the online ensemble.",
+    ],
+    github: "https://github.com/KeshavSwami04/Vigilant",
+    demo: null,
+  },
+  {
+    id: "02",
+    featured: true,
+    domain: "AI Systems // RAG & Knowledge Graphs",
+    name: "Orbis",
+    subtitle: "AI-Powered Peer Mentorship & Knowledge Discovery",
+    stack: ["Python", "Django REST Framework", "React", "PostgreSQL / SQLite (Dev)", "Neo4j", "Pinecone", "Google Gemini", "Celery", "Redis", "Docker", "Nginx"],
+    description: "An AI-assisted peer mentorship platform that connects students with relevant senior mentors through domain-based discovery, query orchestration and trust-aware response synthesis.",
+    highlights: [
+      "Designed a multi-stage query orchestration pipeline combining provisional AI responses, mentor assignment and final response synthesis.",
+      "Implemented graph-based mentor discovery via domain relationships and trust-weighted matching, alongside a five-factor trust score and semantic conflict detection.",
+      "Built authenticated real-time updates, direct messaging and adaptive scheduling workflows.",
+      "Tested standalone local development mode with controlled fallbacks; Gemini, Neo4j, Pinecone, Redis workers and Google OAuth require external configuration.",
+    ],
+    github: "https://github.com/KeshavSwami04/Orbis",
+    demo: null,
+  },
+  {
+    id: "03",
+    featured: true,
+    domain: "Backend // Distributed Systems",
+    name: "CacheFlow",
+    subtitle: "Scalable URL Shortener & Link Infrastructure",
+    stack: ["FastAPI", "PostgreSQL", "Redis", "RabbitMQ", "Docker", "React", "TypeScript", "Nginx", "Prometheus", "Grafana"],
+    description: "A horizontally scalable URL shortener and link infrastructure demonstrating distributed backend architecture, cache-aside reads, asynchronous analytics and database replication.",
+    highlights: [
+      "Designed stateless FastAPI instances behind Nginx round-robin load balancing with PostgreSQL primary-replica streaming replication.",
+      "Implemented Redis cache-aside redirects, atomic sliding-window rate limiting and Feistel-based short-code generation.",
+      "Built asynchronous click analytics using RabbitMQ competing consumers, retries and dead-letter queues.",
+      "Added observability through metrics, worker health and an architecture dashboard.",
+    ],
+    github: "https://github.com/KeshavSwami04/CacheFlow",
+    demo: "http://13.49.57.61.nip.io:3000",
+  },
+  {
+    id: "04",
     name: "Interview OS",
     subtitle: "AI Technical Mock Interview Platform",
     stack: ["Next.js", "Supabase", "OpenRouter", "Monaco Editor", "Tailwind CSS"],
@@ -86,21 +137,7 @@ export const projects = [
     demo: "https://interview-os-brown.vercel.app",
   },
   {
-    id: "02",
-    name: "CacheFlow",
-    subtitle: "Scalable URL Shortener & Link Infrastructure",
-    stack: ["FastAPI", "PostgreSQL", "Redis", "RabbitMQ", "Docker", "AWS EC2"],
-    description: "A production-grade, horizontally scalable URL shortener and link infrastructure live on AWS EC2. Features Nginx load balancing, primary-replica streaming replication, cache-aside reads, event-driven analytics, and token rate limiting.",
-    highlights: [
-      "Architected a horizontally scalable URL shortener on AWS EC2 using Nginx round-robin load balancing across stateless FastAPI instances and PostgreSQL primary-replica streaming replication",
-      "Achieved sub-millisecond redirect latency (p99 < 1.5ms) using Redis cache-aside, with atomic sliding-window rate limiting and secure bijective 64-bit Feistel cipher short codes",
-      "Engineered an asynchronous analytics pipeline utilizing RabbitMQ for fire-and-forget event publishing with competing consumers, exponential backoff, and dead-letter queues",
-    ],
-    github: "https://github.com/KeshavSwami04/CacheFlow",
-    demo: "http://13.49.57.61.nip.io:3000",
-  },
-  {
-    id: "03",
+    id: "05",
     name: "FixPoint",
     subtitle: "Workflow-Based Maintenance Management Platform",
     stack: ["React", "Flask", "MySQL", "JWT", "Docker"],
@@ -114,7 +151,7 @@ export const projects = [
     demo: "https://fixpoint-roan.vercel.app",
   },
   {
-    id: "04",
+    id: "06",
     name: "Drishti",
     subtitle: "Repository Code Understanding System",
     stack: ["Python", "ChromaDB", "LLaMA 3.3 70B", "RAG", "Streamlit"],
@@ -128,7 +165,7 @@ export const projects = [
     demo: "https://askdrishti.streamlit.app",
   },
   {
-    id: "05",
+    id: "07",
     name: "Power Distribution Simulator",
     subtitle: "Interactive Grid Simulation",
     stack: ["C++", "Raylib", "Graph Algorithms"],
@@ -142,7 +179,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: "06",
+    id: "08",
     name: "Treasure Hunt — IITJ Edition",
     subtitle: "Campus-Based 2D Adventure Game",
     stack: ["C", "C++", "Raylib", "RayMob"],
@@ -156,7 +193,7 @@ export const projects = [
     demo: null,
   },
   {
-    id: "07",
+    id: "09",
     name: "Chess (C + GTK3)",
     subtitle: "Desktop Chess Engine",
     stack: ["C", "GTK3"],
@@ -169,21 +206,68 @@ export const projects = [
     github: "https://github.com/KeshavSwami04/chess-c-gtk3",
     demo: null,
   },
+  {
+    id: "10",
+    domain: "Causal Inference // Marketing Analytics",
+    name: "Email Uplift",
+    subtitle: "Causal Uplift Modelling on the Hillstrom Experiment",
+    stack: ["Python", "Scikit-learn", "Pandas", "SQLite", "Causal Inference", "Uplift Modelling"],
+    description: "A causal uplift modelling study on the 64,000-customer Hillstrom randomized email experiment, comparing S-, T-, and X-Learners to estimate Conditional Average Treatment Effects (CATE) and guide budget-constrained campaign targeting.",
+    highlights: [
+      "Audited 64,000 customer records in SQLite and ran Bonferroni-adjusted two-proportion z-tests confirming visit lift for Mens (+7.66 pp) and Womens (+4.52 pp) email arms vs. No E-Mail.",
+      "Prevented leakage using a 70/30 stratified 3-arm split prior to arm selection, pipeline-scoped preprocessing, and 5-fold CV hyperparameter tuning on training folds only.",
+      "Benchmarked S-, T-, and X-Learners (Logistic Regression, Ridge, Random Forest) with Qini curves, AUUC excess, 200 random rankings, and 1,000-resample test bootstrap CIs.",
+      "Showed Mens E-Mail suits broad sending (+7.650 pp lift; T-Learner LR Qini 33.7591), while Womens E-Mail exhibits stronger targeting heterogeneity (X-Learner Qini 51.1118; T-Learner RF top-30% uplift 7.567 pp vs. 4.511 pp overall).",
+    ],
+    github: "https://github.com/KeshavSwami04/Email-Uplift",
+    demo: null,
+  },
+  {
+    id: "11",
+    domain: "Time Series // Operations Research",
+    name: "Inventory Predictor (DemandLens)",
+    subtitle: "Retail Demand Forecasting & Inventory Planning",
+    stack: ["Python", "LightGBM", "Scikit-learn", "Pandas", "PyArrow", "Newsvendor Optimization"],
+    description: "A retail demand forecasting and periodic-review inventory planning pipeline across 1,500 stratified Walmart M5 series, connecting leakage-free rolling-origin forecasting and uncertainty calibration with cost-aware replenishment decisions.",
+    highlights: [
+      "Compared Seasonal Naive, Moving Average, Croston, Croston SBA, and global LightGBM (L2 & Tweedie) with causal lag/rolling features across 3 leakage-free 28-day rolling-origin folds.",
+      "On combined 3-fold results, Moving Average led unweighted WAPE (0.7994) and RMSSE (0.6974), while LightGBM L2 led RMSE (1.8162) and Sampled Dollar-Weighted RMSSE (0.7971 vs. 0.8013 for Tweedie; distinct from official M5 WRMSSE).",
+      "Calibrated empirical asymmetric prediction intervals on prior folds and ran cluster-bootstrapped, Holm-adjusted significance tests across 1,188 item clusters.",
+      "Simulated a lead-time-aware periodic-review (R, S) policy using OOS horizon errors; under baseline simulation assumptions (L=7, R=7), Newsvendor optimization lowered total simulated cost vs. fixed 95% empirical buffering ($21,758 vs. $23,505 for L2).",
+    ],
+    github: "https://github.com/KeshavSwami04/DemandLens-Retail-Demand-Forecasting-Inventory-Planning",
+    demo: null,
+  },
 ];
 
 export const research = [
   {
     title: "Verilog Fault Injection & Auto-Hardening Workflow",
+    domain: "Agentic Automation // Hardware Security",
     period: "Jan 2026 – Apr 2026",
     supervisor: "Prof. Arpit Khandelwal",
     institution: "IIT Jodhpur",
-    description: "Engineered a 28-node n8n hardware security pipeline performing automated single-bit fault injection into any Verilog RTL module, running 4 trials per campaign and classifying outcomes as Critical, High, or Masked (module-agnostic by design). Integrated 4 Gemini 2.5 Flash nodes to auto-generate testbenches, produce TMR-hardened RTL with majority-voter logic, watchdog logic, and alignment enforcement, and retry hardening up to 4 times on validation failure. Auto-generated executive-level security disclosure reports; full pipeline completes in 2–5 minutes end-to-end with zero manual intervention.",
-    tags: ["n8n", "Verilog", "Gemini 2.5", "Hardware Security", "TMR"],
+    description: "Designed a 28-node agentic workflow for automated hardware fault injection, vulnerability classification, AI-assisted RTL hardening and validation.",
+    highlights: [
+      "Automated single-bit fault injection across four trials per campaign and classified outcomes by severity.",
+      "Used Gemini to generate testbenches, analyze simulation results and produce TMR-hardened Verilog with majority-voter logic.",
+      "Implemented automated validation and up to four hardening retries when validation fails.",
+      "Generated structured security disclosure reports and completed the workflow in approximately 2–5 minutes.",
+    ],
+    tags: ["n8n", "Verilog", "Gemini 2.5 Flash", "JDoodle API", "Hardware Security", "Triple Modular Redundancy (TMR)"],
     github: "https://github.com/KeshavSwami04/Fault-Injection-Security-Framework",
   },
 ];
 
 export const experience = [
+  {
+    role: "Festival Coordinator",
+    org: "IGNUS — Annual Socio-Cultural Festival, IIT Jodhpur",
+    period: "Current",
+    website: "https://ignus.iitj.ac.in/",
+    description:
+      "Festival Coordinator across multiple verticals for IIT Jodhpur's flagship inter-college socio-cultural festival. Working with 5 third-year heads per vertical overseeing 15 assistant heads and 40 volunteers, driving cross-functional alignment, delegation, stakeholder communication, timeline accountability, and bottleneck resolution under live operational pressure.",
+  },
   {
     role: "Student Guide",
     org: "IIT Jodhpur",

@@ -115,6 +115,20 @@ export function Research() {
               marginBottom: 16
             }}
           >
+            {r.domain && (
+              <div style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "10px",
+                letterSpacing: "1.5px",
+                textTransform: "uppercase",
+                color: "var(--mint)",
+                opacity: 0.85,
+                marginBottom: 8
+              }}>
+                {r.domain}
+              </div>
+            )}
+
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap", marginBottom: 6 }}>
               <h3 style={{ 
                 fontFamily: "var(--font-display)", 
@@ -136,8 +150,19 @@ export function Research() {
             <p style={{ fontSize: "15px", color: "var(--white-60)", lineHeight: 1.75, marginBottom: 16 }}>
               {r.description}
             </p>
+
+            {r.highlights && r.highlights.length > 0 && (
+              <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 18 }}>
+                {r.highlights.map((h, idx) => (
+                  <div key={idx} style={{ display: "flex", alignItems: "flex-start", gap: 8, fontSize: "13.5px", color: "var(--white-60)", lineHeight: 1.5 }}>
+                    <span style={{ color: "var(--mint)", fontSize: "8px", marginTop: "6px", flexShrink: 0 }}>◆</span>
+                    <span>{h}</span>
+                  </div>
+                ))}
+              </div>
+            )}
             
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 16 }}>
+            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 18 }}>
               {r.tags.map((t, j) => (
                 <span 
                   key={j} 
@@ -157,23 +182,26 @@ export function Research() {
             </div>
             
             {r.github && (
-              <a 
-                href={r.github} 
-                target="_blank" 
-                rel="noreferrer" 
-                style={{ 
-                  fontFamily: "var(--font-display)", 
-                  fontSize: "11px", 
-                  color: "var(--mint)", 
-                  textTransform: "uppercase",
-                  fontWeight: 500,
-                  transition: "color 0.2s" 
-                }} 
-                onMouseEnter={e => { e.target.style.color = "var(--cream)" }} 
-                onMouseLeave={e => { e.target.style.color = "var(--mint)" }}
-              >
-                View Project ↗
-              </a>
+              <div style={{ borderTop: "1px solid rgba(255, 255, 255, 0.05)", paddingTop: 14 }}>
+                <a 
+                  href={r.github} 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  style={{ 
+                    fontFamily: "var(--font-display)", 
+                    fontSize: "11px", 
+                    letterSpacing: "1px",
+                    color: "var(--mint)", 
+                    textTransform: "uppercase",
+                    fontWeight: 500,
+                    transition: "color 0.2s" 
+                  }} 
+                  onMouseEnter={e => { e.currentTarget.style.color = "var(--cream)"; }} 
+                  onMouseLeave={e => { e.currentTarget.style.color = "var(--mint)"; }}
+                >
+                  GitHub ↗
+                </a>
+              </div>
             )}
           </TiltCard>
         ))}
@@ -237,19 +265,41 @@ export function Experience() {
                   <span style={{ 
                     fontFamily: "var(--font-mono)", 
                     fontSize: "10px", 
-                    color: "var(--white-30)" 
+                    color: exp.period === "Current" ? "var(--mint)" : "var(--white-30)" 
                   }}>
                     {exp.period}
                   </span>
                 </div>
                 
                 <div style={{ 
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 10,
                   fontSize: "13px", 
                   color: "var(--mint)", 
                   marginBottom: 10,
                   fontWeight: 500
                 }}>
-                  {exp.org}
+                  <span>{exp.org}</span>
+                  {exp.website && (
+                    <a
+                      href={exp.website}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "10px",
+                        color: "var(--cream)",
+                        opacity: 0.8,
+                        transition: "opacity 0.2s, color 0.2s"
+                      }}
+                      onMouseEnter={e => { e.currentTarget.style.color = "var(--mint)"; e.currentTarget.style.opacity = "1"; }}
+                      onMouseLeave={e => { e.currentTarget.style.color = "var(--cream)"; e.currentTarget.style.opacity = "0.8"; }}
+                    >
+                      ignus.iitj.ac.in ↗
+                    </a>
+                  )}
                 </div>
                 
                 <p style={{ fontSize: "14px", color: "var(--white-60)", lineHeight: 1.7 }}>

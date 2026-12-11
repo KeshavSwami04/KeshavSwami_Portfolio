@@ -6,36 +6,36 @@ import GrappleSection from "../components/GrappleSection";
 const categoryDetails = [
   {
     id: "SYS_LANG_01",
-    focus: "Low-level system logic, scripting automation, and hardware description.",
-    useCase: "AST parsing & call graph construction in Drishti, Python scripts for security, Raylib 2D simulation in C/C++.",
+    focus: "Low-level system logic, ML/data pipelines, SQL analytics, and hardware description.",
+    useCase: "Python services & ML pipelines in Vigilant, Orbis, Email Uplift & DemandLens, TypeScript/SQL in CacheFlow, and Verilog RTL hardening.",
     load: 92,
     status: "OPTIMAL"
   },
   {
     id: "SYS_FW_LIB_02",
-    focus: "Frontend user interfaces, lightweight frameworks, and backend API routing libraries.",
-    useCase: "React/Tailwind UI for FixPoint, FastAPI backend APIs for CacheFlow, Streamlit dashboards for Drishti, and Sentence Transformers.",
+    focus: "Backend APIs, real-time messaging, streaming ML, gradient boosting, and causal inference.",
+    useCase: "River online learners in Vigilant, Django REST, Channels & Celery in Orbis, LightGBM & Pandas in DemandLens, Scikit-learn in Email Uplift, and FastAPI in CacheFlow.",
     load: 94,
     status: "STABLE"
   },
   {
     id: "SYS_DB_03",
-    focus: "Relational database design, memory caching, and vector similarity indexes.",
-    useCase: "PostgreSQL primary-replica replication, Redis cache-aside reads & rate-limiting scripts, MySQL schemas, and ChromaDB vector search.",
+    focus: "Relational storage, memory caching, graph relationships, and vector indexes.",
+    useCase: "PostgreSQL replication & Redis cache-aside in CacheFlow, Neo4j, Pinecone & SQLite dev mode in Orbis/Email Uplift, and ChromaDB in Drishti.",
     load: 88,
     status: "SYNCHRONIZED"
   },
   {
     id: "SYS_DEV_TOOLS_04",
-    focus: "Containerization, cloud VM hosting, task orchestration, and pipeline automation.",
-    useCase: "Docker containers, AWS EC2 hosting, n8n automated RTL security workflows, Postman API testing, and Prometheus/Grafana monitoring.",
+    focus: "Streaming brokers, containerization, load balancing, observability, and automation.",
+    useCase: "Apache Kafka streaming in Vigilant, Docker/Nginx/RabbitMQ/Prometheus/Grafana in CacheFlow, Google Gemini & OpenTelemetry in Orbis, and n8n workflows.",
     load: 86,
     status: "ONLINE"
   },
   {
     id: "SYS_CONC_05",
-    focus: "Distributed systems, operating systems, networking, role access controls, and retrieval theory.",
-    useCase: "Feistel cipher ID obfuscation, message broker queues, primary-replica replication, JWT token authorization, and RBAC policies.",
+    focus: "Distributed systems, streaming evaluation, knowledge graphs, causal uplift, and time-series planning.",
+    useCase: "Prequential online ML in Vigilant, knowledge graphs & RAG in Orbis, causal uplift in Email Uplift, Newsvendor forecasting in DemandLens, and distributed systems in CacheFlow.",
     load: 95,
     status: "ACTIVE"
   }

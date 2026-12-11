@@ -12,12 +12,18 @@ export default function Projects() {
           "Every great wizard in history has started out as nothing more than what we are now: students. If they can do it, why not us?" — Harry Potter
         </p>
         <div className="sec-rule" style={{ marginTop: -10 }} />
-        
+
         <style>{`
           .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
             gap: 20px;
+            align-items: stretch;
+          }
+          @media (max-width: 768px) {
+            .projects-grid {
+              grid-template-columns: 1fr;
+            }
           }
           .project-card {
             display: flex;
@@ -25,6 +31,16 @@ export default function Projects() {
             justify-content: space-between;
             flex: 1;
             padding: 28px 24px;
+            min-width: 0;
+          }
+          .project-domain {
+            font-family: var(--font-mono);
+            font-size: 9.5px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--mint);
+            opacity: 0.85;
+            margin-bottom: 8px;
           }
           .project-title {
             font-family: var(--font-display);
@@ -103,14 +119,26 @@ export default function Projects() {
 
         <div className="projects-grid">
           {projects.map((proj) => (
-            <TiltCard 
-              key={proj.id} 
-              intensity={4} 
+            <TiltCard
+              key={proj.id}
+              intensity={4}
               className="glass-card"
-              style={{ height: "100%" }}
+              style={{
+                height: "100%",
+                minWidth: 0,
+                ...(proj.featured
+                  ? {
+                      borderLeft: "3px solid var(--mint)",
+                    }
+                  : {}),
+              }}
             >
               <div className="project-card">
-                <div>
+                <div style={{ minWidth: 0 }}>
+                  {proj.domain && (
+                    <div className="project-domain">{proj.domain}</div>
+                  )}
+
                   {/* Header */}
                   <div className="project-title">{proj.name}</div>
                   <div className="project-subtitle">{proj.subtitle}</div>
@@ -139,9 +167,9 @@ export default function Projects() {
                 {/* Footer links */}
                 <div className="project-links">
                   {proj.github && (
-                    <a 
-                      href={proj.github} 
-                      target="_blank" 
+                    <a
+                      href={proj.github}
+                      target="_blank"
                       rel="noreferrer"
                       className="project-link-item"
                     >
@@ -149,9 +177,9 @@ export default function Projects() {
                     </a>
                   )}
                   {proj.demo && (
-                    <a 
-                      href={proj.demo} 
-                      target="_blank" 
+                    <a
+                      href={proj.demo}
+                      target="_blank"
                       rel="noreferrer"
                       className="project-link-item"
                     >
